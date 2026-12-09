@@ -1,3 +1,4 @@
+import { startSecretGuardianHeartbeat } from "./secret-guardian-heartbeat.js";
 import {createServer} from "node:http";
 import {createHmac,timingSafeEqual} from "node:crypto";
 import {Guardian} from "./guardian.js";
@@ -35,3 +36,4 @@ const server=createServer(async(req,res)=>{
 });
 async function readBody(req:import("node:http").IncomingMessage):Promise<Record<string,unknown>>{let raw="";for await(const chunk of req){raw+=chunk.toString();if(raw.length>16384)throw new Error("Request body too large");}const x:unknown=JSON.parse(raw||"{}");if(!x||typeof x!=="object"||Array.isArray(x))throw new Error("JSON object required");return x as Record<string,unknown>;}
 server.listen(port,host,()=>process.stdout.write("NEXUS-AGENT-GUARDIAN listening on http://"+host+":"+port+"\\n"));
+startSecretGuardianHeartbeat();
